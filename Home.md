@@ -24,5 +24,10 @@ To make sure your directory was successfully created, you can double-check that 
 ls 
 ```
 
-### Running fastqc
+## Running fastqc
+We can now create a soft link (also known as symbolic link) to the raw data to maintain the organization of our data sets. 
+
+Since we will be identifying SNPs and indels for 4 different genomes, we will be doing each genome separately. For each subsequent step, there will be directions that correlate to a specific genome. We will start with the first genome: SRR6922141
+
+### Running fastqc: Genome #1: SRR6922141
 
