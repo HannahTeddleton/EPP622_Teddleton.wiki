@@ -23,11 +23,26 @@ To make sure your directory was successfully created, you can double-check that 
 ``` 
 ls 
 ```
+For reference, lets make sure we have the right path, so lets use the `pwd` command to check that 
+```
+pwd
+```
+The output should look like this: 
+```
+/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet
+```
+
 
 ## Running fastqc
-We can now create a soft link (also known as symbolic link) to the raw data to maintain the organization of our data sets. 
-
 Since we will be identifying SNPs and indels for 4 different genomes, we will be doing each genome separately. For each subsequent step, there will be directions that correlate to a specific genome. We will start with the first genome: SRR6922141
 
 ### Running fastqc: Genome #1: SRR6922141
+First, we will make a directory where we will run `fastqc`
+```
+mkdir 1_fastqc_SRR6922141
+cd 1_fastqc_SRR6922141
+```
+
+
+
 
