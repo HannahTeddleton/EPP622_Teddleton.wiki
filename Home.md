@@ -225,5 +225,13 @@ To add the read groups, we will use:
 > --RGPU SRR6922141_1
 ```
 
+### Samtools Index: Genome #1: SRR6922141
+Since we have a sorted BAM file with read groups, we now need to load `samtools` and create an index with the `samtools` index.
+
+```
+spack load samtools@1.15.1
+samtools index SRR6922141_1_sorted.RG.bam
+```
+
 
 
