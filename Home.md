@@ -233,5 +233,29 @@ spack load samtools@1.15.1
 samtools index SRR6922141_1_sorted.RG.bam
 ```
 
+### Calling Variants with GATK: Genome #1: SRR6922141
+To call our variants, we will be using the tool `GATK`, which is used for a variety of analyses
+
+Before we use `GATK`, we need to create a new directory for our varients 
+```
+mkdir 4_gatk_SRR6922141
+cd 4_gatk_SRR6922141
+```
+
+We will next make more symbolic links for the files we will use: 
+
+1. link the sorted `RG BAM` file and its index
+```
+ln -s $(readlink -e ../3_bwa_SRR6922141/*_sorted.RG.*) ./
+```
+
+2. link some relevant reference genome files
+```
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict .
+```
+
 
 
