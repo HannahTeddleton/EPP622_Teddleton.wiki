@@ -64,3 +64,9 @@ On our new terminal/window, we need to copy our `fastqc` files to our own comput
 scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/1_fastqc_SRR6922141/\*html .
 ```
 
+### Running Skewer: Genome #1: SRR6922141
+Next, we will use the program `skewer`, which is an adapter trimmer for our paired-end reads. It can detect and remove adapter sequences, and trim sequences based on its quality score. 
+
+We will now go back to our personal directory we made earlier, and make a new directory for skewer 
+
+
