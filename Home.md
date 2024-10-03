@@ -79,7 +79,7 @@ ln -s ../../../raw_data/SRR6922141_1.fastq .
 ```
 Skewer is already loaded on sphinx, so we dont have to load `skewer` like we had to load `fastqc`
 
-This is a longer peice of code with multiple variables, so this is why we use them: 
+This is a longer piece of code with multiple variables, so this is why we use them: 
 1. `-t` = the number of threads used, in this case, we are using 2 
 2. `-l` = the minimum length of the specific sequence we want to keep and not trim 
 3. `-Q` = the minimum mean quality score of the sequence (this was already generated, and we can see it on our `fastqc` .html output file)
@@ -113,15 +113,15 @@ We can now open that new `fastqc` report and see that there are fewer total sequ
 ### Mapping Reads to Reference Genome using BWA (Burrows-Wheeler Alignment): Genome #1: SRR6922141
 Now, we can map our reads from Genome #1 to the reference genome using `bwa`
 
-Before that, we need to make a new directory for that. Lets get back into our `hteddlet` directory. This is our current path: 
+Before that, we need to make a new directory for the BWA. Lets get back into our `hteddlet` directory. This is our current path: 
 ```
 /pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/2_skewer_SRR6922141
 ```
 But we want move to go to this path: 
 
 ```
-/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/
-``
+/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet
+```
 To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922141` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
 
 The 2 dots after the `cd` command lets us go back 1 directory! 
@@ -130,6 +130,61 @@ The 2 dots after the `cd` command lets us go back 1 directory!
 cd ..
 ```
 Now we are in the right spot! 
+
+Now lets create a new directory called 3_bwa_SRR6922141 and move into it
+```
+mkdir 3_bwa_SRR6922141
+cd 3_bwa_SRR6922141
+```
+Next, we will download and index the reference genome. This genome has already been downloaded for us, and here is the path to find it: 
+```
+/pickett_sphinx/teaching/EPP622_2024/raw_data/genome
+```
+Before we download the reference genome, lets make a directory within the 3_bwa_SRR6922141 directory to put the reference genome into. 
+```
+mkdir solenopsis_genome_index
+cd solenopsis_genome_index
+```
+For easy access to the reference genome, lets symbolically link the reference genome to our directories 
+```
+ln -s ../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
+```
+
+Lets go back into our 3_bwa_SRR6922141 directory by using the `cd ..` command 
+``
+cd..
+``
+Now lets symbollically link our trimmed `fastqc` file to our 3_bwa_SRR6922141 directory
+```
+ln -s ../2_skewer_SRR6922141/SRR6922141_1.fastq_trimmed-trimmed.fastq .
+```
+
+Now, we will load `bwa` and `samtools` using `spack`. When we use `bwa`, the output will be a `SAM` file, and we will need to convert it to a `BAM` file. 
+```
+spack load bwa
+spack load samtools@1.15.1
+```
+Lets run it and convert it into a `BAM` file 
+```
+bwa mem -t 3 \
+> solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
+> SRR6922141_1.fastq_trimmed-trimmed.fastq \
+> | samtools sort -@ 3 -m 4G \
+> -o SRR6922141_1_sorted.bam
+```
+This is a longer piece of code with multiple variables, so this is why we use them: 
+1. `-t` = the number of threads used 
+2. `samtools` = converts the `SAM` file into a `BAM` file
+3. `-@` and `-m` = number of threads to run the entire job and how much memory used per thread 
+
+After that completes running, we can extract the statistics from the sorted.bam file using `samtools flagstat` and move it to a separate file.
+
+```
+samtools flagstat SRR6922141_1_sorted.bam > SRR6922141_1_sorted.bam.stats
+```
+
+
+
 
 
 
