@@ -42,6 +42,11 @@ First, we will make a directory where we will run `fastqc`
 mkdir 1_fastqc_SRR6922141
 cd 1_fastqc_SRR6922141
 ```
+Next, we will create a symbolic link (also known as a soft link) to the raw data to keep everything organized so we don't get lost. We will use the command `ln -s` to do that 
+
+```
+ln -s ../../../raw_data/SRR6922141_1.fastq .
+```
 
 
 
