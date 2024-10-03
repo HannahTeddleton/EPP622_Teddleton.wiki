@@ -233,7 +233,7 @@ spack load samtools@1.15.1
 samtools index SRR6922141_1_sorted.RG.bam
 ```
 
-### Calling Variants with GATK: Genome #1: SRR6922141
+### Calling Variants with GATK prep: Genome #1: SRR6922141
 To call our variants, we will be using the tool `GATK`, which is used for a variety of analyses
 
 Before we use `GATK`, we need to create a new directory for our varients 
@@ -257,5 +257,25 @@ ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_ge
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict .
 ```
 
+### Variant Calling: Genome #1: SRR6922141
+We will finally be using `GATK`, and withing `GATK`, we will be using a tool called `HaplotypeCaller`, which can call variants on a single sample. For our purposes, we will only be calling variants on a single chromosome (NC_052664.1)
 
+To call the variants, we will use: 
+1. `-R` = reference file to create the alignments
+2. `-I` = `BAM` file you want to use to call the variants 
+3. `-O` = where you want to write the output VCF
+4. `bamout` = outputs the reads that were realigned when calling the variants 
+5. `-L` = Location where you would like to call variants from 
+
+
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+> --java-options "-Xmx4G" \
+> HaplotypeCaller \
+> -R solenopsis_invicta_genome.fa.gz \
+> -I SRR6922141_1_sorted.RG.bam \
+> -O SRR6922141_NC_052664.1.vcf \
+> -bamout SRR6922141_sorted_NC_052664.1.RG.realigned.bam \
+> -L NC_052664.1
+```
 
