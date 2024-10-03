@@ -193,7 +193,7 @@ After seeing the statistics from the `sorted.bam.stats` file, the % of reads map
 To find the correct # of reads mapped we will use:
 1. `bc` to calculate the total number of reads from the `fastq` file
 2. `cat` to concatenate (link things together) the fastq file
-3. | to pipe the file to `wc -l` which will give us the number of lines in the file 
+3. `|` to pipe the file to `wc -l` which will give us the number of lines in the file 
 
 ```
 spack load bc%gcc@8.4.1
@@ -201,9 +201,29 @@ echo $(cat SRR6922141_1.fastq_trimmed-trimmed.fastq | wc -l)/4 | bc
 ```
 
 
+### Adding Read Groups: Genome #1: SRR6922141
+Now we need to add the reading group information to be able to preform the rest of the analysis. Read group information allows us to distinguish samples and detect any errors 
 
+To do this, we will use the `AddOrReplaceReadGroups`command through GATK
 
+To add the read groups, we will use:
+1. --INPUT = your sorted `BAM` file
+2. --OUTPUT = name of your new file 
+3. --RGSM = name of the sample the input belongs to
+4. --RGLB = name of the library this sample belongs to
+5. --RGPL = name of the platform that was used 
+6. --RGPU = platform unit that describes the sample  
 
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+> AddOrReplaceReadGroups \
+> --INPUT SRR6922141_1_sorted.bam \
+> --OUTPUT SRR6922141_1_sorted.RG.bam \
+> --RGSM SRR6922141_1 \
+> --RGLB SRR6922141_1 \
+> --RGPL ILLUMINA \
+> --RGPU SRR6922141_1
+```
 
 
 
