@@ -47,7 +47,20 @@ Next, we will create a symbolic link (also known as a soft link) to the raw data
 ```
 ln -s ../../../raw_data/SRR6922141_1.fastq .
 ```
+Now, lets load `fastqc` using the command `spack`
+```
+spack load fastqc
+```
+Now, lets run the program for this genome 
+```
+fastqc SRR6922141_1.fastq 
+```
+Since `fastqc` creates .zip and .html files, we cannot open them within Sphinx. We need to copy these files on our own devices. 
 
+This program outputs results in .zip and .html formats. We can't inspect them on Sphinx, so we'll need to copy them to our own devices. Open a new terminal on your shell by clicking: shell --> new window 
 
-
+On our new terminal/window, we need to copy our `fastqc` files to our own computer using the `scp` command 
+```
+scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/1_fastqc_SRR6922141/\*html .
+```
 
