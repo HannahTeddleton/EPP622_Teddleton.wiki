@@ -93,6 +93,22 @@ This is a longer peice of code with multiple variables, so this is why we use th
 >     -o SRR6922141_1.fastq_trimmed
 ```
 
+### Running fastqc on trimmed files: Genome #1: SRR6922141
+Since we have trimmed Genome #1, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
+
+```
+fastqc SRR6922141_1.fastq_trimmed-trimmed.fastq
+```
+Just like last time, since `fastqc` creates .zip and .html files, we cannot open them within Sphinx. We need to copy these files on our own devices. 
+
+This program outputs results in .zip and .html formats. We can't inspect them on Sphinx, so we'll need to copy them to our own devices. Open a new terminal on your shell by clicking: shell --> new window 
+
+On our new terminal/window, we need to copy our `fastqc` files to our own computer using the `scp` command 
+
+``` 
+scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/2_skewer_SRR6922141/\*html .
+```
+We can now open that new `fastqc` report and see that there are fewer total sequences than there were at first, so that means we successfully trimmed our sequence! 
 
 
 
