@@ -183,6 +183,22 @@ After that completes running, we can extract the statistics from the sorted.bam 
 samtools flagstat SRR6922141_1_sorted.bam > SRR6922141_1_sorted.bam.stats
 ```
 
+Next, we can open the `SRR6922141_1_sorted.bam.stats` file to view different statistics using the `cat` command 
+```
+cat SRR6922141_1_sorted.bam.stats 
+```
+
+After seeing the statistics from the `sorted.bam.stats` file, the % of reads mapped is very high, but unfortanatley, this percentage is wrong because `bwa` only counts reads that map back to the reference genome as input reads. 
+
+To find the correct # of reads mapped we will use:
+1. `bc` to calculate the total number of reads from the `fastq` file
+2. `cat` to concatenate (link things together) the fastq file
+3. | to pipe the file to `wc -l` which will give us the number of lines in the file 
+
+```
+spack load bc%gcc@8.4.1
+echo $(cat SRR6922141_1.fastq_trimmed-trimmed.fastq | wc -l)/4 | bc
+```
 
 
 
