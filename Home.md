@@ -67,6 +67,32 @@ scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analys
 ### Running Skewer: Genome #1: SRR6922141
 Next, we will use the program `skewer`, which is an adapter trimmer for our paired-end reads. It can detect and remove adapter sequences, and trim sequences based on its quality score. 
 
-We will now go back to our personal directory we made earlier, and make a new directory for skewer 
+We will now go back to our personal directory we made earlier (`/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet`), and make a new directory for skewer 
+```
+mkdir 2_skewer_SRR6922141
+cd 2_skewer_SRR6922141
+```
+Next, we will create another symbolic link to the raw data in this new directory to keep everything organized so we don't get lost. We will use the command `ln -s` to do that 
+
+```
+ln -s ../../../raw_data/SRR6922141_1.fastq .
+```
+Skewer is already loaded on sphinx, so we dont have to load `skewer` like we had to load `fastqc`
+
+This is a longer peice of code with multiple variables, so this is why we use them: 
+1. `-t` = the number of threads used, in this case, we are using 2 
+2. `-l` = the minimum length of the specific sequence we want to keep and not trim 
+3. `-Q` = the minimum mean quality score of the sequence (this was already generated, and we can see it on our `fastqc` .html output file)
+
+```
+/sphinx_local/software/skewer/skewer \
+>     -t 2 \
+>     -l 95 \
+>     -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
+>     -Q 30 SRR6922141_1.fastq \
+>     -o SRR6922141_1.fastq_trimmed
+```
+
+
 
 
