@@ -110,5 +110,29 @@ scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analys
 ```
 We can now open that new `fastqc` report and see that there are fewer total sequences than there were at first, so that means we successfully trimmed our sequence! 
 
+### Mapping Reads to Reference Genome using BWA (Burrows-Wheeler Alignment): Genome #1: SRR6922141
+Now, we can map our reads from Genome #1 to the reference genome using `bwa`
+
+Before that, we need to make a new directory for that. Lets get back into our `hteddlet` directory. This is our current path: 
+```
+/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/2_skewer_SRR6922141
+```
+But we want move to go to this path: 
+
+```
+/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/
+``
+To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922141` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
+
+The 2 dots after the `cd` command lets us go back 1 directory! 
+
+```
+cd ..
+```
+Now we are in the right spot! 
+
+
+
+
 
 
