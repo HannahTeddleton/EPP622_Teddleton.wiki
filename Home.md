@@ -285,7 +285,7 @@ grep -v '^##' SRR6922141_NC_052664.1.vcf | head -n 3
 ```
 
 ### Calling SNPs and Indels
-``
+```
 spack load bcftools
 bcftools stats SRR6922141_NC_052664.1.vcf > SRR6922141_NC_052664.1.vcf.stats.txt
 cat SRR6922141_NC_052664.1.vcf.stats.txt 
