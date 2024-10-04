@@ -364,7 +364,7 @@ This is a longer piece of code with multiple variables, so this is why we use th
 ```
 
 ### Running fastqc on trimmed files: Genome #2: SRR6922185
-Since we have trimmed Genome #1, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
+Since we have trimmed Genome #2, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
 
 ```
 fastqc SRR6922185_1.fastq_trimmed-trimmed.fastq
@@ -394,7 +394,7 @@ But we want move to go to this path:
 ```
 /pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet
 ```
-To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922141` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
+To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922185` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
 
 The 2 dots after the `cd` command lets us go back 1 directory! 
 
@@ -422,7 +422,7 @@ For easy access to the reference genome, lets symbolically link the reference ge
 ln -s ../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
 ```
 
-Lets go back into our 3_bwa_SRR6922141 directory by using the `cd ..` command 
+Lets go back into our 3_bwa_SRR6922185 directory by using the `cd ..` command 
 ``
 cd..
 ``
@@ -555,7 +555,7 @@ cat SRR6922185_NC_052664.1.vcf.stats.txt
 
 
 ## Running fastqc #3
-Since we will be identifying SNPs and indels for 4 different genomes, we will be doing each genome separately. For each subsequent step, there will be directions that correlate to a specific genome. We will move onto the second genome: SRR6922185
+Since we will be identifying SNPs and indels for 4 different genomes, we will be doing each genome separately. For each subsequent step, there will be directions that correlate to a specific genome. We will move onto the third genome: SRR6922187
 
 ### Running fastqc: Genome #3: SRR6922187
 First, we will make a directory where we will run `fastqc`
@@ -618,7 +618,7 @@ This is a longer piece of code with multiple variables, so this is why we use th
 ```
 
 ### Running fastqc on trimmed files: Genome #3: SRR6922187
-Since we have trimmed Genome #1, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
+Since we have trimmed Genome #3, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
 
 ```
 fastqc SRR6922187_1.fastq_trimmed-trimmed.fastq
@@ -640,14 +640,14 @@ Now, we can map our reads from Genome #3 to the reference genome using `bwa`
 Before that, we need to make a new directory for the BWA. Lets get back into our `hteddlet` directory. This is our current path: 
 
 ```
-/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/2_skewer_SRR6922185
+/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/2_skewer_SRR6922187
 ```
 But we want move to go to this path: 
 
 ```
 /pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet
 ```
-To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922141` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
+To do that: since we are inside the `hteddlet` directory within the `2_skewer_SRR6922187` directory, we just need to jump back 1 directory. To do that, we will use the command `cd ..`
 
 The 2 dots after the `cd` command lets us go back 1 directory! 
 
@@ -665,7 +665,7 @@ Next, we will download and index the reference genome. This genome has already b
 ```
 /pickett_sphinx/teaching/EPP622_2024/raw_data/genome
 ```
-Before we download the reference genome, lets make a directory within the 3_bwa_SRR6922185 directory to put the reference genome into. 
+Before we download the reference genome, lets make a directory within the 3_bwa_SRR6922187 directory to put the reference genome into. 
 ```
 mkdir solenopsis_genome_index
 cd solenopsis_genome_index
@@ -675,7 +675,7 @@ For easy access to the reference genome, lets symbolically link the reference ge
 ln -s ../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
 ```
 
-Lets go back into our 3_bwa_SRR6922141 directory by using the `cd ..` command 
+Lets go back into our 3_bwa_SRR6922187 directory by using the `cd ..` command 
 ``
 cd..
 ``
