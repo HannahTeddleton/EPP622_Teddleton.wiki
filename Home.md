@@ -572,6 +572,7 @@ ln -s ../../../raw_data/SRR6922187_1.fastq .
 Now, lets load `fastqc` using the command `spack`
 ```
 spack load fastqc
+```
 
 Now, lets run the program for this genome 
 ```
