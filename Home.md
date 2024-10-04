@@ -322,6 +322,7 @@ spack load fastqc
 Now, lets run the program for this genome 
 ```
 fastqc SRR6922185_1.fastq 
+```
 
 Since `fastqc` creates .zip and .html files, we cannot open them within Sphinx. We need to copy these files on our own devices. 
 
@@ -330,7 +331,7 @@ This program outputs results in .zip and .html formats. We can't inspect them on
 On our new terminal/window, we need to copy our `fastqc` files to our own computer using the `scp` command 
 ```
 scp hteddlet@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/hteddlet/1_fastqc_SRR6922185/\*html .
-
+```
 
 ### Running Skewer: Genome #2: SRR6922185
 Next, we will use the program `skewer`, which is an adapter trimmer for our paired-end reads. It can detect and remove adapter sequences, and trim sequences based on its quality score. 
@@ -360,6 +361,7 @@ This is a longer piece of code with multiple variables, so this is why we use th
 >     -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
 >     -Q 30 SRR6922185_1.fastq \
 >     -o SRR6922185_1.fastq_trimmed
+```
 
 ### Running fastqc on trimmed files: Genome #2: SRR6922185
 Since we have trimmed Genome #1, we now can check its new quality scores using `fastqc`. We don't need to load `fastqc` again, since we did that earlier. 
@@ -401,13 +403,6 @@ cd ..
 ```
 Now we are in the right spot! 
 
-Now lets create a new directory called 3_bwa_The 2 dots after the `cd` command lets us go back 1 directory! 
-
-```
-cd ..
-```
-Now we are in the right spot! 
-
 Now lets create a new directory called 3_bwa_SRR6922185 and move into it
 ```
 mkdir 3_bwa_SRR6922185
@@ -425,6 +420,7 @@ cd solenopsis_genome_index
 For easy access to the reference genome, lets symbolically link the reference genome to our directories 
 ```
 ln -s ../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
+```
 
 Lets go back into our 3_bwa_SRR6922141 directory by using the `cd ..` command 
 ``
@@ -486,6 +482,7 @@ To add the read groups, we will use:
 5. --RGPL = name of the platform that was used 
 6. --RGPU = platform unit that describes the sample 
 
+```
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 > AddOrReplaceReadGroups \
 > --INPUT SRR6922185_1_sorted.bam \
