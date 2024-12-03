@@ -81,6 +81,14 @@ Input directory: /Users/hannahteddleton/desktop/SNP_project.py
 Output prefix: processed_files
 ```
 
+### Now we can re-enter python to do the rest of the analysis 
+
+```
+python3
+```
+
+
+
 
 
 
