@@ -37,7 +37,7 @@ seen_add(x))]
 start =time.time()
 ```
 
-#### Now we need to exit python3 and go back into the command line to establish the input directory and the output prefix that will be used in downstream steps. The input directory is the path where the origional/raw files are within, and the output prefix is what you want the new files to be named. 
+#### Now we need to exit python3 and go back into the command line to establish the input directory and the output prefix that will be used in downstream steps. The input directory is the path where the original/raw files are within, and the output prefix is what you want the new files to be named. 
 
 ```
 exit
