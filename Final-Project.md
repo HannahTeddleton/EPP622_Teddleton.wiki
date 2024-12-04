@@ -115,6 +115,60 @@ for xx in glob.glob(dir + "/*"):
         samples = xx
 ```
 
+### Next, within the final report, it will generate information from the header based off its assay and run information: 
 
+```
+with open(freport, "r") as file:
+    header = [next(file) for x in range(10)]
+    date = header[2].split('\t')[1].split(' ')
+[0].split('/')
+    if len(date[0]) == 1:
+        date[0] = "0" + date[0]
+    if len(date[1]) == 1:
+        date[1] = "0" + date[1]
+    date = date[2] + date[0] + date[1]
+    assay = header[3].strip().split('\t')
+[2].strip(".bpm")
+    nSNP = header[4].strip().split('\t')[1]
+    nSample = header[6].strip().split('\t')[1]
+    animal_dict = {}
+    snps = []
+    for line in file:
+```
 
+### Now, we will cycle through the other parts of the file and pull out its SNP information 
+
+```
+lsplit = line.strip().split('\t')
+animal = lsplit[1]
+snp = lsplit[0]
+if animal not in animal_dict.keys():
+    animal_dict.update({animal:[]})
+
+animal_dict[animal].append(lsplit[2]+lsplit[3])
+```
+
+### Next, we will append the specific SNP information to its dictionary that is related to the specific animal 
+
+```
+snps.append(snp)
+```
+
+# We will now fix the issue where if an animal has a missing genotype, it will now be coded as "00" instead of "--" like PLINK prefers 
+
+```
+new_animal_dict = {}
+for key, value in animal_dict.items():
+    value = [x if x != "--" else "00" for x in value]
+    new_animal_dict[key] = value
+```
+
+To create the .ped file: we will cycle through the animal dictionary and write out the genotypes that relate to the animals #ID in the correct format: 
+
+```
+SNP_final_files = "output_filename" 
+with open(SNP_final_files + ".ped", "w") as outfile: 
+    for key in animal_dict.keys():
+        outfile.write(str(key + " " + key + " 0 0 0 -9 " + ' '.join([str(elem) for elem in animal_dict[key]])+ "\n"))
+```
 
