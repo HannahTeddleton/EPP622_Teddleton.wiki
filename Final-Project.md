@@ -189,3 +189,12 @@ exit
 ```
 awk 'BEGIN {OFS="\t"} {print $3, $2, 0, $4}' SNP_Map.txt > SNP_final.map 
 ```
+
+
+### We now created two file types: a `.map` file (SNP information) and a `.ped` file (genotype information) 
+
+### The `.map` and `.ped` files need to be used together within PLINK to do downstream analysis 
+
+### The `.map` file contains the: chromosome #, SNP name, genetic distance (Neogen did not provide this, so this variable is coded as 0), and base-pair location of the SNP 
+
+### The `.ped` file contains the: different IDs, sex, phenotype, and genotype 
