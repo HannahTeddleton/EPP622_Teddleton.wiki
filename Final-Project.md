@@ -6,7 +6,7 @@
 /Users/hannahteddleton/desktop/SNP_final_project
 ```
 
-#### Since Neogen sent many files with different information in .txt and .csv formats, we need to pull and compile specific (SNP and genotype) information into 2 new files: `.map` and `.ped` files for future `PLINK` insertion 
+#### Since Neogen sent me many files (n=6) with different information in .txt and .csv formats, we need to pull and compile specific (SNP and genotype) information into 2 new files: `.map` and `.ped` files for future `PLINK` insertion 
 
 #### First we need to load `python3` into our command line environment
 
