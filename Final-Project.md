@@ -74,7 +74,9 @@ python3 SNP_script.py /Users/hannahteddleton/desktop/SNP_project.py SNP_final_fi
 
 ```
 
-#### The output should print as seen below since in the previous code we are telling the command line which script to use: `SNP_script.py`, where the input directory is: `/Users/hannahteddleton/desktop/SNP_project.py`, and what we want the final files to be named: `processed_files`
+#### The output should print as seen below: 
+
+#### In the previous code we are telling the command line which script to use: `SNP_script.py`, where the input directory is: `/Users/hannahteddleton/desktop/SNP_project.py`, and what we want the final files to be named: `SNP_final_files`
 
 ```
 Input directory: /Users/hannahteddleton/desktop/SNP_project.py
@@ -95,7 +97,7 @@ dir = "/Users/hannahteddleton/desktop/SNP_final_project"
 print(glob.glob(dir + "/*"))
 ```
 
-#### The output should print all of the files within the input directory that has a `/` in its title. Since all of the files from Neogen follow this pattern, all of the raw files will be printed: 
+#### The output should print all of the files within the input directory that has a `/` in its title. Since all of the files from Neogen have a `/` in its name, all of the raw files will be printed: 
 
 ```
 ['/Users/hannahteddleton/desktop/SNP_final_project/University of Tennessee_Beever_OVNG50V02_20240927_LocusXDNA.csv', '/Users/hannahteddleton/desktop/SNP_final_project/SNP_Map.txt', '/Users/hannahteddleton/desktop/SNP_final_project/University of Tennessee_Beever_OVNG50V02_20240927_LocusSummary.csv', '/Users/hannahteddleton/desktop/SNP_final_project/Sample_Map.txt', '/Users/hannahteddleton/desktop/SNP_final_project/University of Tennessee_Beever_OVNG50V02_20240927_FinalReport.txt', '/Users/hannahteddleton/desktop/SNP_final_project/University of Tennessee_Beever_OVNG50V02_20240927_DNAReport.csv']
@@ -163,7 +165,7 @@ for key, value in animal_dict.items():
     new_animal_dict[key] = value
 ```
 
-### To create the .ped (genotype information) file: we will cycle through the animal dictionary and write out the genotypes that relate to the animals #ID in the correct format: 
+### To create the `.ped` (genotype information) file: we will cycle through the animal dictionary and write out the genotypes that relate to the animals #ID in the correct format: 
 
 ```
 SNP_final_files = "output_filename" 
@@ -172,7 +174,13 @@ with open(SNP_final_files + ".ped", "w") as outfile:
         outfile.write(str(key + " " + key + " 0 0 0 -9 " + ' '.join([str(elem) for elem in animal_dict[key]])+ "\n"))
 ```
 
-### To create the .map (SNP information) file, we will cycle through the SNP.Map.txt file, extract, and rearrange the necessary information for the SNP information in PLINK format: 1st column: chromosome #, 2nd column: SNP Name, 3rd column: genetic distance, 4th column: base pair position 
+#### We will now exit python to create the .map file 
+
+```
+exit
+```
+
+### To create the `.map` (SNP information) file, we will cycle through the `SNP.Map.txt` file, extract, and rearrange the necessary information for the SNP information in `PLINK` format: 1st column: chromosome #, 2nd column: SNP Name, 3rd column: genetic distance, 4th column: base pair position 
 
 #### Based on the column location of the necessary information in the raw file, we will tell command line where the chromosome number, SNP name, genetic distance, and base pair location is and rearrange it for PLINK format
 
