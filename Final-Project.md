@@ -67,7 +67,7 @@ print(f"Input directory: {dir}")
 print(f"Output prefix: {out_prefix}")
 ```
 
-#### Since we have the saved script, we can now set the input directory and output prefix
+#### Since we have the saved script, we can now set the input directory and output prefix in the command line
 
 ```
 python3 SNP_script.py /Users/hannahteddleton/desktop/SNP_project.py SNP_final_files
