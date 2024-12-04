@@ -70,7 +70,7 @@ print(f"Output prefix: {out_prefix}")
 ### Since we have the saved script, we can now set the input directory and output prefix
 
 ```
-python3 SNP_script.py /Users/hannahteddleton/desktop/SNP_project.py processed_files
+python3 SNP_script.py /Users/hannahteddleton/desktop/SNP_project.py SNP_final_files
 
 ```
 
@@ -78,7 +78,7 @@ python3 SNP_script.py /Users/hannahteddleton/desktop/SNP_project.py processed_fi
 
 ```
 Input directory: /Users/hannahteddleton/desktop/SNP_project.py
-Output prefix: processed_files
+Output prefix: SNP_final_files
 ```
 
 ### Now we can re-enter python to do the rest of the analysis 
@@ -163,7 +163,7 @@ for key, value in animal_dict.items():
     new_animal_dict[key] = value
 ```
 
-To create the .ped file: we will cycle through the animal dictionary and write out the genotypes that relate to the animals #ID in the correct format: 
+## To create the .ped (genotype information) file: we will cycle through the animal dictionary and write out the genotypes that relate to the animals #ID in the correct format: 
 
 ```
 SNP_final_files = "output_filename" 
@@ -172,3 +172,12 @@ with open(SNP_final_files + ".ped", "w") as outfile:
         outfile.write(str(key + " " + key + " 0 0 0 -9 " + ' '.join([str(elem) for elem in animal_dict[key]])+ "\n"))
 ```
 
+## To create the .map (SNP information) file, we will cycle through the SNP.Map.txt file, extract, and rearrange the necessary information for the SNP information in PLINK format: 1st column: chromosome #, 2nd column: SNP Name, 3rd column: genetic distance, 4th column: base pair position 
+
+### Based on the column location of the necessary information in the raw file, we will tell command line where the chromosome number, SNP name, genetic distance, and base pair location is and rearrange it for PLINK format
+
+### For example: since the chromosome position is in column 3 in the original file, but we want it in the first column in the final file, we will write it as {print $3}, and so on for each variable 
+
+```
+awk 'BEGIN {OFS="\t"} {print $3, $2, 0, $4}' SNP_Map.txt > SNP_final.map 
+```
